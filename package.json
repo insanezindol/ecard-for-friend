@@ -1,0 +1,26 @@
+{
+  "name": "ecard-for-friend",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "postinstall": "node prepare-art.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-kr": "^5.2.0",
+    "@fontsource/noto-serif-kr": "^5.2.0",
+    "@lobehub/fluent-emoji-3d": "^1.1.0",
+    "lucide-react": "^0.562.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "prettier": "^3",
+    "typescript": "^5.9.0"
+  }
+}
