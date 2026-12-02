@@ -1,0 +1,477 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #193c34;
+  --cream: #fbf8f0;
+  --gold: #fbdb91;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font:
+    16px "Noto Sans KR",
+    sans-serif;
+  word-break: keep-all;
+}
+button,
+a {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: none;
+  color: inherit;
+  border: none;
+  text-decoration: none;
+  font: inherit;
+  padding: 0;
+  transition: 0.23s;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:hover,
+a:hover {
+  opacity: 0.83;
+}
+h1,
+h2,
+.caption {
+  font-family: "Noto Serif KR", serif;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+header,
+.home {
+  width: min(1240px, 92%);
+  margin: auto;
+}
+header,
+.caption,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header {
+  height: 84px;
+}
+.logo {
+  font: italic bold 36px Georgia;
+  letter-spacing: -2px;
+}
+.logo svg {
+  width: 32px;
+  height: 32px;
+  transform: rotate(-12deg);
+  color: #c35138;
+}
+header button,
+.primary,
+aside button {
+  background: var(--ink);
+  border-radius: 40px;
+  color: white;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.hero,
+.viewer,
+aside,
+.thumb {
+  background:
+    radial-gradient(ellipse at 72% 64%, #397462, transparent 51%),
+    linear-gradient(122deg, #0c352f, #135045);
+  position: relative;
+  overflow: hidden;
+  color: var(--cream);
+}
+.hero {
+  border-radius: 26px;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  padding: 4.5% 6% 5%;
+}
+.hero:before,
+.viewer:before,
+aside:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #ffde99 1px, transparent 1.7px) 0 0/117px 107px,
+    radial-gradient(circle, #ffffff77 0.8px, transparent 1.5px) 0 0/67px 71px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.intro {
+  position: relative;
+}
+small {
+  color: var(--gold);
+  font: bold 12px Georgia;
+  letter-spacing: 2.5px;
+}
+h1 {
+  font-size: clamp(44px, 5vw, 74px);
+  line-height: 1.24;
+  margin: 20px 0;
+}
+.intro p {
+  color: #ebe9d9;
+  margin: 0 0 32px;
+}
+.primary {
+  padding: 16px 27px;
+  font-size: 16px;
+}
+.hero .primary,
+.viewer > .primary,
+aside button {
+  background: #ffdf98;
+  color: #26392e;
+}
+.featured {
+  width: 90%;
+  margin: auto;
+  transform: rotate(-6deg);
+  animation: arrive 1s;
+}
+.carousel {
+  position: absolute;
+  bottom: 5%;
+  right: 6%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+.carousel button,
+.audio,
+.exit {
+  border: 1px solid #ffffff61;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+.carousel svg {
+  width: 17px;
+}
+#gallery {
+  padding: 54px 0 90px;
+}
+h2 {
+  font-size: 30px;
+}
+sup {
+  font: 15px Georgia;
+  color: #b8462c;
+}
+nav {
+  display: flex;
+  gap: 7px;
+  overflow: auto;
+  padding: 22px 0 26px;
+  scrollbar-width: thin;
+}
+nav button {
+  border: 1px solid #dedbd1;
+  border-radius: 40px;
+  white-space: nowrap;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+nav button[aria-pressed="true"],
+nav button:hover {
+  background: var(--ink);
+  color: white;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 20px;
+}
+.grid button {
+  display: block;
+  text-align: left;
+  min-width: 0;
+}
+.thumb {
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.25;
+  background: #e0e8db;
+}
+.grid button:nth-child(4n + 2) .thumb {
+  background: #f5dfcf;
+}
+.grid button:nth-child(4n + 3) .thumb {
+  background: #dbe3ee;
+}
+.grid button:nth-child(4n + 4) .thumb {
+  background: #ece1ef;
+}
+.thumb .art {
+  width: 94%;
+  transform: rotate(-5deg);
+  transition: 0.5s;
+}
+button:hover .thumb .art {
+  transform: scale(1.09);
+}
+.caption {
+  font-size: 19px;
+  margin: 14px 2px 4px;
+  font-weight: bold;
+}
+.grid button > span {
+  color: #71786e;
+  font-size: 13px;
+}
+.art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.47;
+  container-type: inline-size;
+  perspective: 850px;
+  isolation: isolate;
+  color: #ffe2a2;
+  filter: drop-shadow(0 12px 10px #03151752);
+}
+.back,
+.floor,
+.cover {
+  position: absolute;
+  inset: 4% 12% 20%;
+  border-radius: 2cqw;
+  background:
+    linear-gradient(120deg, #fff2, transparent 55%, #0003), var(--color);
+  box-shadow:
+    0 0 0 1cqw #ffefc6,
+    inset 0 0 0 0.6cqw #ecbc69,
+    inset 0 0 0 1.3cqw var(--color),
+    inset 0 0 0 1.5cqw #edc276;
+  transform-origin: bottom;
+  transform: rotateX(-9deg);
+}
+.back {
+  overflow: hidden;
+  text-align: center;
+}
+.back b {
+  position: relative;
+  display: block;
+  font:
+    italic bold 6cqw Georgia,
+    "Noto Serif KR";
+  margin-top: 4cqw;
+  text-shadow: 0 0.5cqw #442c2155;
+  white-space: nowrap;
+}
+.ring {
+  position: absolute;
+  width: 61%;
+  aspect-ratio: 1;
+  left: 19%;
+  top: 30%;
+  border: 1px solid #ffebad88;
+  border-radius: 100%;
+  background: radial-gradient(#fff5, transparent);
+  outline: 1px dashed #ffe9b477;
+  outline-offset: 1cqw;
+}
+.back span {
+  position: absolute;
+  animation: shine 2s infinite alternate;
+}
+.floor {
+  inset: 80% 12% 2%;
+  transform-origin: top;
+  transform: rotateX(44deg);
+  background: linear-gradient(#0004, transparent), var(--color);
+}
+.piece {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 2cqw 1cqw #0005);
+  width: 25%;
+  bottom: 13%;
+  left: 11%;
+  transform: rotate(-15deg);
+}
+.p1 {
+  left: 65%;
+  transform: rotate(18deg);
+  bottom: 14%;
+}
+.p2 {
+  width: 45%;
+  left: 27.5%;
+  bottom: 12%;
+  transform: translateZ(5cqw);
+}
+.cover {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(45deg, #ffffff09 0 1cqw, transparent 1cqw 2cqw),
+    var(--color);
+}
+.cover i {
+  background: #ac3436;
+  border: 1cqw double #f5c77d;
+  border-radius: 50%;
+  font: 10cqw/17cqw Georgia;
+  width: 17cqw;
+  box-shadow: 0 1cqw 3cqw #0004;
+  text-align: center;
+}
+.show .art:not(.active) .cover:not(.second),
+.show .active .cover:not(.second) {
+  display: flex;
+}
+.show .art:not(.active) :is(.piece, .floor, .back) {
+  visibility: hidden;
+}
+.active .cover {
+  animation: fold 1s ease-in forwards;
+}
+.mode1.active .cover {
+  animation-name: lift;
+}
+.mode2.active .cover {
+  animation-name: flip;
+  transform-origin: top;
+}
+.mode3.active .cover {
+  animation-name: part;
+  transform-origin: left;
+}
+.show .mode3.active .second {
+  display: flex;
+  transform-origin: right;
+}
+.mode3.active .cover:not(.second) {
+  clip-path: inset(0 50% 0 0);
+}
+.mode3.active .second {
+  clip-path: inset(0 0 0 50%);
+}
+.mode4.active .cover {
+  animation-name: shrink;
+}
+.mode5.active .cover {
+  animation-name: glow;
+}
+.active .piece {
+  animation: pop 1.15s 0.68s cubic-bezier(0.2, 0.8, 0.25, 1.28) backwards;
+  transform-origin: bottom;
+}
+.active .p1 {
+  animation-delay: 0.86s;
+}
+.active .p2 {
+  animation-delay: 0.48s;
+}
+.art em {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  width: 1.3cqw;
+  height: 2.6cqw;
+  animation: burst 1.9s ease-out both;
+}
+@keyframes pop {
+  from {
+    transform: translateY(6cqw) rotateX(95deg) rotate(var(--spin)) scale(0.1);
+    opacity: 0;
+  }
+}
+@keyframes fold {
+  to {
+    transform: rotateX(-110deg);
+    opacity: 0;
+  }
+}
+@keyframes flip {
+  to {
+    transform: rotateX(120deg);
+    opacity: 0;
+  }
+}
+@keyframes lift {
+  to {
+    transform: translateY(-100%) rotate(20deg);
+    opacity: 0;
+  }
+}
+@keyframes part {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes shrink {
+  to {
+    transform: rotateY(90deg) scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes glow {
+  to {
+    transform: scale(1.6);
+    filter: brightness(4);
+    opacity: 0;
+  }
+}
+@keyframes burst {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(16cqw) rotate(var(--angle)) translateY(var(--dist))
+      rotate(500deg);
+    opacity: 0;
+  }
+}
+@keyframes shine {
+  to {
+    opacity: 0.3;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+.scenery {
+  position: absolute;
+  width: 73%;
+  left: 13.5%;
+  bottom: 20%;
+  transform-origin: bottom;
+  filter: drop-shadow(0 -1cqw 1cqw #15262333);
+}
+.active .scenery {
+  animation: pop 1s 0.32s backwards;
+}
+.show .art:not(.active) .scenery {
+  visibility: hidden;
+}
+.back b {
+  font-size: 5.3cqw;
+}
+.mode3.active .cover {
+  z-index: 2;
+}
