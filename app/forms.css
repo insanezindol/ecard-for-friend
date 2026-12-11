@@ -1,0 +1,272 @@
+dialog {
+  border: none;
+  padding: 0;
+  border-radius: 22px;
+  width: min(940px, 96vw);
+  max-height: 94dvh;
+  color: inherit;
+  background: var(--cream);
+}
+dialog::backdrop {
+  background: #10231dd1;
+  backdrop-filter: blur(6px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.exit,
+.audio {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 3;
+  background: #fff;
+  color: var(--ink);
+}
+.audio {
+  left: 16px;
+}
+.editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+aside,
+.viewer,
+.center,
+.done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 22px;
+  padding: 38px;
+}
+aside .art {
+  transform: rotate(-6deg);
+  margin-bottom: 16px;
+}
+aside h2 {
+  font-size: 24px;
+}
+form {
+  padding: 42px 34px;
+}
+fieldset {
+  display: grid;
+  border: 0;
+  margin: 22px 0 0;
+  padding: 0;
+  gap: 18px;
+  min-width: 0;
+}
+label {
+  font-size: 14px;
+  display: block;
+  min-width: 0;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  border: 1px solid #ddd7cc;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: white;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 6px;
+}
+input[type="checkbox"] {
+  accent-color: var(--ink);
+}
+textarea {
+  height: 142px;
+  resize: vertical;
+}
+output {
+  float: right;
+  color: #66786f;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.done {
+  max-width: 560px;
+  margin: auto;
+  gap: 14px;
+}
+.done p,
+.viewer > p {
+  font-size: 14px;
+}
+.viewer,
+.center {
+  min-height: 100dvh;
+  padding: 60px 18px;
+  overflow-wrap: anywhere;
+}
+dialog .viewer {
+  min-height: 84dvh;
+}
+.show {
+  width: min(530px, 96%, 63vh);
+}
+.viewer article {
+  width: min(560px, 96%);
+  border-radius: 7px;
+  padding: 24px 30px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--cream);
+  animation: arrive 0.8s 2.1s backwards;
+  position: relative;
+}
+article p {
+  font: 700 18px/1.95 "Noto Serif KR";
+  white-space: pre-wrap;
+  max-height: 34dvh;
+  overflow: auto;
+  margin: 0 0 12px;
+}
+article strong {
+  display: block;
+  text-align: right;
+}
+footer {
+  font-size: 14px;
+  border-top: 1px dashed #cec5af;
+  margin-top: 20px;
+  padding-top: 18px;
+}
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hero {
+    padding: 5% 4% 9%;
+  }
+  .featured {
+    width: 100%;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 720px) {
+  header {
+    height: 68px;
+  }
+  .logo {
+    font-size: 29px;
+  }
+  header button {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 10px 18px;
+    text-align: center;
+    gap: 14px;
+  }
+  .intro {
+    display: contents;
+  }
+  h1 {
+    font-size: clamp(27px, 7.4vw, 44px);
+    margin: 0;
+  }
+  h1 br {
+    display: none;
+  }
+  .intro p {
+    margin: 0;
+    font-size: 13px;
+  }
+  .featured {
+    max-width: 380px;
+    width: 95%;
+  }
+  .carousel {
+    position: static;
+    font-size: 13px;
+  }
+  .intro .primary {
+    order: 4;
+    font-size: 14px;
+    padding: 12px 26px;
+  }
+  #gallery {
+    padding-top: 34px;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  nav {
+    padding: 16px 0;
+  }
+  nav button {
+    padding: 8px 14px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 12px;
+  }
+  .caption {
+    font-size: 15px;
+    margin: 10px 0 2px;
+  }
+  .caption svg {
+    display: none;
+  }
+  .editor {
+    display: block;
+  }
+  aside {
+    padding: 22px;
+    gap: 10px;
+  }
+  aside .art {
+    width: min(61%, 240px);
+    margin: 0;
+  }
+  aside h2 {
+    font-size: 17px;
+  }
+  form {
+    padding: 18px;
+  }
+  fieldset {
+    gap: 12px;
+    margin-top: 12px;
+  }
+  textarea {
+    height: 105px;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  .viewer article {
+    padding: 18px;
+  }
+  article p {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .show .active .cover,
+  .art em {
+    display: none !important;
+  }
+}
