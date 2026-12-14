@@ -1,26 +1,11 @@
-import { createHash, randomBytes } from "node:crypto";
-const hash = (x: string) => createHash("sha256").update(x).digest("hex");
+import { randomBytes } from "node:crypto";
+import { cards } from "../../catalog";
+import { hash, rpc, readCard } from "../../card-server";
 const reply = (data: unknown, status = 200) =>
   Response.json(data, {
     status,
     headers: { "Cache-Control": "private, no-store" },
   });
-async function rpc(name: string, args: object) {
-  const key = process.env.SUPABASE_SECRET_KEY;
-  if (!key) throw Error();
-  const res = await fetch(process.env.SUPABASE_URL + "/rest/v1/rpc/" + name, {
-    method: "POST",
-    headers: {
-      apikey: key,
-      "Content-Type": "application/json",
-      ...(key.startsWith("eyJ") ? { Authorization: "Bearer " + key } : {}),
-    },
-    body: JSON.stringify(args),
-    cache: "no-store",
-  });
-  if (!res.ok) throw Error();
-  return res.json();
-}
 export async function POST(req: Request) {
   if (!req.headers.get("content-type")?.startsWith("application/json"))
     return reply({}, 415);
@@ -47,13 +32,7 @@ export async function POST(req: Request) {
         !/^[-\da-f]{36}$/.test(receipt)
       )
         return reply({ error: "expired" }, 400);
-      return reply(
-        await rpc("read_card", {
-          t: hash(token),
-          k: hash(receipt),
-          opening: action === "open",
-        }),
-      );
+      return reply(await readCard(token, receipt, action === "open"));
     }
     const valid = (v: unknown, n: number) =>
       typeof v === "string" && Array.from(v).length <= n && !v.includes("\0");
@@ -65,7 +44,7 @@ export async function POST(req: Request) {
       !message.trim() ||
       !Number.isInteger(design) ||
       design < 0 ||
-      design >= 60 ||
+      design >= cards.length ||
       typeof music !== "boolean" ||
       ![1, 3, 6, 12, 24].includes(hours) ||
       (cap !== null && (!Number.isInteger(cap) || cap < 1 || cap > 100))

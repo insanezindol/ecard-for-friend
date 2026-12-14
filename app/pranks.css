@@ -1,0 +1,410 @@
+.game,
+.chase {
+  background:
+    repeating-linear-gradient(#0001 0 0.4cqw, transparent 0.5cqw 1cqw),
+    linear-gradient(#251b4a, #7824a4);
+  border: 1cqw solid #f08bff;
+  box-shadow:
+    0 0 0 1.5cqw #321439,
+    0 0 0 2.2cqw #6ff9fd;
+  font: bold 4cqw monospace;
+  color: #bbff4a;
+}
+.game b,
+.chase b {
+  top: 5%;
+  font-size: 3cqw;
+}
+.game img,
+.chase img {
+  top: 14%;
+  width: 36%;
+}
+.game strong,
+.chase strong {
+  bottom: 11%;
+  font: 1000 8cqw monospace;
+  text-shadow: 0.65cqw 0.65cqw #e13091;
+}
+.pixels {
+  inset: 92% 0 0;
+  background: repeating-linear-gradient(90deg, #91e040 0 5%, #377d31 5% 6%);
+}
+.playing :is(.chase, .game) img {
+  animation: jump 1.5s steps(12);
+}
+@keyframes jump {
+  0% {
+    translate: -37cqw 18cqw;
+  }
+  25% {
+    translate: -21cqw -4cqw;
+  }
+  48% {
+    translate: 2cqw 11cqw;
+  }
+  75% {
+    translate: 28cqw -9cqw;
+  }
+}
+.bill {
+  background: #242124;
+  border-radius: 4cqw;
+  inset: 7% 13%;
+  box-shadow: inset 0 1cqw #625d67;
+}
+.bill:before {
+  content: "";
+  position: absolute;
+  top: 9%;
+  width: 90%;
+  height: 6%;
+  background: #050305;
+  border-radius: 2cqw;
+}
+.slip {
+  top: 12%;
+  background: #fffcf3;
+  color: #292126;
+  width: 81%;
+  font: 3.5cqw/1.5 monospace;
+  padding: 3cqw 2cqw;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 98%,
+    90% 100%,
+    80% 98%,
+    70% 100%,
+    60% 98%,
+    50% 100%,
+    40% 98%,
+    30% 100%,
+    20% 98%,
+    10% 100%,
+    0 98%
+  );
+}
+.slip b {
+  font-size: 4.8cqw;
+}
+.slip hr {
+  border: 0;
+  border-top: 0.35cqw dashed;
+  margin: 1.5cqw;
+}
+.slip div {
+  height: 5cqw;
+  margin: 2cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    #171717 0 1cqw,
+    transparent 1cqw 1.5cqw,
+    black 1.5cqw 1.9cqw,
+    transparent 1.9cqw 3cqw
+  );
+}
+.playing .slip {
+  animation: feed 1.7s steps(16);
+}
+@keyframes feed {
+  from {
+    clip-path: inset(0 0 80%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.window {
+  background: #c0c0c0;
+  border: 1cqw outset white;
+  color: #111;
+  box-shadow: 2cqw 2cqw #001414;
+  width: 98%;
+  font: 4cqw/1.6 monospace;
+  text-align: left;
+  padding: 1cqw 1cqw 4cqw;
+}
+.window b {
+  display: block;
+  color: white;
+  background: linear-gradient(90deg, navy, #2777c0);
+  padding: 0.5cqw 2cqw;
+  margin-bottom: 3cqw;
+}
+.window strong,
+.window i {
+  padding-left: 4cqw;
+  font-style: normal;
+}
+.window div {
+  margin: 3cqw;
+  height: 7cqw;
+  border: 1cqw inset white;
+  background: repeating-linear-gradient(
+      90deg,
+      #000094 0 3cqw,
+      transparent 3cqw 4cqw
+    )
+    no-repeat;
+  background-size: 99%;
+}
+.playing .window div {
+  animation: load 2s steps(20);
+}
+@keyframes load {
+  0% {
+    background-size: 0;
+  }
+  45% {
+    background-size: 99%;
+  }
+  70% {
+    background-size: 20%;
+  }
+}
+.lotto {
+  background:
+    radial-gradient(#fffd80 10%, transparent 13%) 0 0/5cqw 5cqw,
+    #c6254d;
+  outline: 1.8cqw solid #ffca1d;
+  border: 0.6cqw solid #480f31;
+  transform: rotate(-5deg);
+  color: #fffaad;
+}
+.lotto b,
+.lotto i {
+  background: #bc1743;
+  padding: 0 2cqw;
+}
+.lotto b {
+  top: 4%;
+}
+.lotto i {
+  bottom: 6%;
+  font-size: 3.6cqw;
+}
+.lotto strong {
+  position: relative;
+  width: 85%;
+  padding: 4cqw 0;
+  background: #fff5c6;
+  color: #c92643;
+  font:
+    1000 8cqw "Noto Sans KR",
+    sans-serif;
+  box-shadow: 0 0 0 1cqw #540f30;
+}
+.lotto strong:after {
+  content: "？ ？ ？";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #585564;
+  background: repeating-linear-gradient(135deg, #ccc, #fff 3cqw, #aaa 6cqw);
+}
+.playing .lotto strong:after {
+  animation: scratch 1.7s steps(12) forwards;
+}
+@keyframes scratch {
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+  from {
+    clip-path: inset(0);
+  }
+}
+.award {
+  background: #fffbdd;
+  outline: 1.2cqw solid #583316;
+  color: #37210e;
+  border: 2cqw double #bf9237;
+}
+.award b {
+  top: 7%;
+  left: 6%;
+  font-size: 2.6cqw;
+}
+.award strong {
+  top: 22%;
+  font-size: 6cqw;
+  text-decoration: underline;
+  text-underline-offset: 1cqw;
+}
+.award p {
+  margin: 0;
+  top: 47%;
+  font:
+    3.2cqw/1.6 "Noto Serif KR",
+    serif;
+}
+.award i {
+  bottom: 7%;
+  font-size: 3.3cqw;
+  letter-spacing: 0.6cqw;
+}
+.award i:after {
+  content: "인";
+  position: absolute;
+  right: -7cqw;
+  top: -4cqw;
+  padding: 1cqw 2cqw;
+  border: 0.9cqw double;
+  color: #b61517;
+  font: 6cqw serif;
+  rotate: -16deg;
+}
+.playing .award i:after {
+  animation: stamp 0.85s 0.6s backwards;
+}
+@keyframes stamp {
+  from {
+    scale: 6;
+    opacity: 0;
+  }
+  75% {
+    scale: 0.85;
+  }
+}
+.show .canvas:not(.playing) .slip {
+  clip-path: inset(0 0 80%);
+}
+.show .canvas:not(.playing) .window div {
+  background-size: 0;
+}
+.show
+  .canvas:not(.playing)
+  :is(.window i, .lotto i, .award strong, .award p, .award i, .window strong) {
+  visibility: hidden;
+}
+.show .canvas:not(.playing) :is(.award, .buffer, .bill):after {
+  content: "누가 보냈을까?";
+  position: absolute;
+  color: #533920;
+  font-size: 5cqw;
+}
+.show .canvas:not(.playing) .buffer:after {
+  content: "편지.zip　　1.2 GB";
+  top: 36%;
+  font-family: monospace;
+  color: black;
+}
+.show .canvas:not(.playing) .bill:after {
+  content: "영수증을 출력할까요?";
+  color: #b7ffa6;
+  bottom: 23%;
+  font: 4cqw monospace;
+}
+.show .canvas:not(.playing) .lotto strong:after {
+  visibility: visible;
+}
+.show .canvas:not(.playing) .vinyl {
+  translate: -58%;
+}
+.show .canvas:not(.playing) .stationery {
+  translate: 0 30%;
+  scale: 0.8;
+  clip-path: inset(0 0 24%);
+}
+.show .canvas:not(.playing) .print div {
+  filter: grayscale(1) brightness(0.45);
+}
+.show .canvas:not(.playing) :is(.sky, .glass, .sea, .garden, .pop, .game) img,
+.show .canvas:not(.playing) .firework {
+  opacity: 0;
+}
+.show .canvas:not(.playing) .ink {
+  transform: rotateY(65deg);
+}
+.show .canvas:not(.playing) .garden svg {
+  scale: 0.32;
+}
+.viewer[data-style="chase"] .primary {
+  background: #ceff56;
+  border-radius: 0;
+  box-shadow: 5px 5px #f046a4;
+  min-width: 140px;
+}
+.viewer .escape1 {
+  transform: translate(min(18vw, 125px), -26px) rotate(7deg);
+}
+.viewer .escape2 {
+  transform: translate(max(-18vw, -125px), 8px) rotate(-5deg);
+}
+.effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+.effects i {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  color: #ffe892;
+  font: bold clamp(18px, 3vw, 38px) Georgia;
+  animation: scatter 1.9s var(--delay) both;
+}
+.effects i:nth-child(3n) {
+  color: #ff91b7;
+}
+.effects i:nth-child(3n + 1) {
+  color: #98fcea;
+}
+@keyframes scatter {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(5vw);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(var(--length)) rotate(320deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .effects,
+  .playing .lotto strong:after {
+    display: none;
+  }
+  .viewer .primary {
+    transform: none;
+  }
+  .playing *,
+  .playing *:after {
+    animation: none !important;
+  }
+}
+:is(.fx-garden, .fx-globe, .fx-bill) i {
+  top: -5%;
+  left: calc(50% + cos(var(--angle)) * 45%);
+  animation-name: shower;
+}
+.fx-sea i {
+  top: 102%;
+  left: calc(50% + cos(var(--angle)) * 45%);
+  animation-name: shower;
+  animation-direction: reverse;
+}
+@keyframes shower {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100dvh) rotate(320deg);
+  }
+}
+.show .canvas:not(.playing) .slip {
+  clip-path: inset(0 0 80%);
+}
+.show .canvas:not(.playing) .window strong {
+  visibility: hidden;
+}
+.show .canvas:not(.playing) .award:after {
+  font-size: 4.8cqw;
+}
