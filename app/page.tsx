@@ -14,8 +14,12 @@ import {
 } from "lucide-react";
 import { groups, cards, Design } from "./catalog";
 import { Art } from "./art";
+import { scenes } from "./cards";
 import { Viewer, request } from "./viewer";
 const seasonal = [0, 1, 2, 2, 8, 3, 3, 3, 9, 10, 4, 11];
+const stage = (c: Design) =>
+  scenes[c.id] &&
+  ({ "--stage": scenes[c.id]!.stage } as React.CSSProperties);
 const trim = (s: string, n: number) => Array.from(s).slice(0, n).join("");
 export default function Home() {
   const [group, filter] = useState("전체"),
@@ -120,7 +124,11 @@ export default function Home() {
         </button>
       </header>
       <main className="home">
-        <section className="hero" data-style={hero.style}>
+        <section
+          className="hero"
+          data-style={hero.style}
+          style={stage(hero)}
+        >
           <div className="intro">
             <small>✦　DEARLY CARD STUDIO</small>
             <h1>
@@ -266,7 +274,7 @@ export default function Home() {
             />
           ) : (
             <div className="editor">
-              <aside data-style={card.style}>
+              <aside data-style={card.style} style={stage(card)}>
                 <Art
                   card={card}
                   active

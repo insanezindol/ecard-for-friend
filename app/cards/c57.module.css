@@ -1,0 +1,92 @@
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5cqw;
+  color: #f6dc9a;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 38%, #1f7a5c, transparent 60%),
+    #0f3f35;
+  box-shadow: inset 0 0 0 1.4cqw #0f3f35, inset 0 0 0 1.8cqw #d9b768;
+}
+.cover b {
+  font: italic 700 6.4cqw Georgia, serif;
+}
+.cover span {
+  font: 700 3.4cqw "Noto Serif KR", serif;
+  opacity: 0.85;
+}
+.mark {
+  width: 22cqw;
+  fill: #f6dc9a;
+}
+.night {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0d1b3d, #1c3b6e 70%, #2c5a8a);
+}
+.night i {
+  position: absolute;
+  top: -4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.85;
+  animation: fall linear infinite;
+}
+.tree {
+  position: absolute;
+  inset: 4% 0 0;
+  width: 100%;
+  height: 96%;
+  overflow: visible;
+}
+.tier {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: rise 0.6s var(--d) cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.bulb {
+  filter: drop-shadow(0 0 2.5px currentColor);
+  animation:
+    light 0.35s var(--d) backwards,
+    twinkle 1.8s calc(var(--d) + 0.4s) infinite alternate;
+}
+.star {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 5px #ffe58a);
+  animation:
+    shine 0.7s 3.3s cubic-bezier(0.3, 1.8, 0.5, 1) backwards,
+    twinkle 2.2s 4s infinite alternate;
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes light {
+  from {
+    fill: #36524a;
+    filter: none;
+  }
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes shine {
+  from {
+    transform: scale(0) rotate(-90deg);
+    opacity: 0;
+  }
+}
+@keyframes fall {
+  to {
+    transform: translate(3cqw, 70cqw);
+  }
+}

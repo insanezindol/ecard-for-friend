@@ -49,3 +49,7 @@
     aspect-ratio: 1.47;
   }
 }
+/* The actions sit straight on the card's own page backdrop, which is dark. */
+.viewer .actions :is(button, a) {
+  color: #fff7e0;
+}

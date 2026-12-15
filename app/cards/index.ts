@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Design } from "../catalog";
 import type { LetterText } from "../letter";
+import c57 from "./c57";
 
 export type SceneProps = {
   card: Design;
@@ -10,6 +11,10 @@ export type SceneProps = {
   rare: boolean;
   interactive: boolean; // true only in the recipient viewer and the open preview
 };
-export type Entry = { Scene: (p: SceneProps) => ReactNode; label: string };
+export type Entry = {
+  Scene: (p: SceneProps) => ReactNode;
+  label: string;
+  stage: string; // CSS background of the page around the card
+};
 // Cards listed here render the new way; the rest still use the old Art path.
-export const scenes: Partial<Record<number, Entry>> = {};
+export const scenes: Partial<Record<number, Entry>> = { 57: c57 };

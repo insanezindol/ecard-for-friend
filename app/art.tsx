@@ -381,6 +381,7 @@ export function Effects({ card }: { card: Design }) {
     pop: "★",
     mail: "♥",
     paper: "✦",
+    popup: "✦",
   }[card.style];
   return (
     <div className={"effects fx-" + card.style} aria-hidden>

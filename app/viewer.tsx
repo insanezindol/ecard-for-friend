@@ -12,7 +12,6 @@ const openLabel: Record<number, string> = {
   54: "박쥐 깨우기",
   56: "첫눈 내리기",
   30: "무대 열기",
-  55: "트리에 불 켜기",
 };
 export type Letter = {
   design: number;
@@ -168,6 +167,7 @@ export function Viewer({
     <section
       className={count ? "viewer opened" : "viewer"}
       data-style={c.style}
+      style={entry && ({ "--stage": entry.stage } as React.CSSProperties)}
     >
       {count > 0 && !entry && <Effects key={"fx" + count} card={c} />}
       <button
