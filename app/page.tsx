@@ -50,7 +50,9 @@ export default function Home() {
           ...picks.map((i) => cards[i]),
           ...cards.filter((c) => !picks.includes(c.id)),
         ]
-      : cards.filter((c) => c.group === group);
+      : cards
+          .filter((c) => c.group === group)
+          .sort((a, b) => Number(b.style === "paper") - Number(a.style === "paper"));
   function edit(c: Design) {
     choose(c);
     show(false);

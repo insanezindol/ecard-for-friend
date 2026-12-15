@@ -2,7 +2,7 @@ export const groups =
   "새해 설날 봄 여름 가을 겨울 생일 어린이날 어버이날 추석 할로윈 크리스마스".split(
     " ",
   );
-groups.push("킹받는 장난");
+groups.push("장난");
 const rows = [
   "자정의 불꽃🎆|황금빛 카운트다운🕰|새해 첫 해돋이🌅|샴페인 파티🍾|소원 등불🏮",
   "행운의 복주머니👛|한옥의 아침🏡|세뱃돈 봉투🧧|달빛 토끼🐇|민화 병풍🎨",
@@ -36,17 +36,17 @@ const modes = [
   "00000",
 ];
 const styles = [
-  "sky disc ink pop globe",
+  "sky disc paper pop globe",
   "paper photo mail globe ink",
-  "garden pop sky photo mail",
-  "photo sea sky pop mail",
+  "garden paper sky photo mail",
+  "paper sea sky pop mail",
   "ink mail photo garden paper",
   "globe photo paper sky disc",
   "paper globe pop photo sky",
   "game paper sky disc ink",
-  "garden mail ink photo globe",
+  "garden mail ink paper globe",
   "ink globe photo paper sky",
-  "photo pop disc game sky",
+  "paper pop disc game sky",
   "globe sky ink paper mail",
   "chase bill buffer lotto award",
 ].map((row) => row.split(" "));
