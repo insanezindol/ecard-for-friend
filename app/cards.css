@@ -22,6 +22,12 @@
 .viewer.opened .show [data-card] {
   aspect-ratio: auto;
   height: 100%;
+  /* a long letter must scroll inside the card, not stretch it */
+  min-height: 0;
+}
+.viewer.opened .show:has([data-card]) {
+  min-height: 0;
+  overflow: hidden;
 }
 .viewer article.actions {
   background: none;
