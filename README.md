@@ -1,3 +1,5 @@
+![header](https://capsule-render.vercel.app/api?type=wave&color=auto&height=300&section=header&text=Dearly&fontSize=90)
+
 # Dearly
 
 로그인 없이 24시간 이내로 열람할 수 있는 입체 편지 서비스입니다. Next.js App Router, Supabase, CSS 3D, SVG, Web Audio를 사용합니다.
