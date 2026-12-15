@@ -1,5 +1,8 @@
 import type { Design } from "./catalog";
 import { Paper } from "./paper";
+import { scenes } from "./cards";
+import { isRare } from "./rand";
+import type { LetterText } from "./letter";
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const css = (v: Record<string, string | number>) => v as React.CSSProperties;
@@ -323,10 +326,29 @@ function Scene({ card: c }: { card: Design }) {
 export function Art({
   card,
   active = false,
+  letter,
+  seed = card.id,
+  interactive = false,
 }: {
   card: Design;
   active?: boolean;
+  letter?: LetterText;
+  seed?: number;
+  interactive?: boolean;
 }) {
+  const entry = scenes[card.id];
+  if (entry)
+    return (
+      <entry.Scene
+        card={card}
+        active={active}
+        letter={letter}
+        seed={seed}
+        // only a real opening can be rare, or fixed-seed thumbnails would always be gold
+        rare={interactive && isRare(seed)}
+        interactive={interactive}
+      />
+    );
   if (card.style === "paper") return <Paper card={card} active={active} />;
   const [sun, red] = palettes[Math.floor(card.id / 5)];
   return (

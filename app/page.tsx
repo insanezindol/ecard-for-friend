@@ -138,7 +138,11 @@ export default function Home() {
             onClick={() => edit(hero)}
             aria-label={hero.name}
           >
-            <Art card={hero} active />
+            <Art
+              card={hero}
+              active
+              letter={{ message: "오늘도 고마워. 늘 네 편이야.", sender: "Dearly" }}
+            />
           </button>
           <div className="carousel">
             <button aria-label="이전" onClick={() => slide((offset + 3) % 4)}>
@@ -263,7 +267,14 @@ export default function Home() {
           ) : (
             <div className="editor">
               <aside data-style={card.style}>
-                <Art card={card} active />
+                <Art
+                  card={card}
+                  active
+                  letter={{
+                    message: message || "여기에 편지가 나타나요.",
+                    sender,
+                  }}
+                />
                 <h2>{card.name}</h2>
                 <button
                   onClick={() => {
