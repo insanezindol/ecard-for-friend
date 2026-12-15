@@ -1,7 +1,7 @@
 import type { Design } from "./catalog";
 import { Paper } from "./paper";
 import { scenes } from "./cards";
-import { isRare } from "./rand";
+import { rareFor } from "./rand";
 import type { LetterText } from "./letter";
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -345,7 +345,7 @@ export function Art({
         letter={letter}
         seed={seed}
         // only a real opening can be rare, or fixed-seed thumbnails would always be gold
-        rare={interactive && isRare(seed)}
+        rare={rareFor(seed, interactive && active)}
         interactive={interactive}
       />
     );

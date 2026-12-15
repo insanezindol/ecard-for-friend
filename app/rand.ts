@@ -12,3 +12,6 @@ export function rng(seed: number) {
 export const pick = <T>(r: () => number, list: readonly T[]): T =>
   list[Math.floor(r() * list.length)];
 export const isRare = (seed: number) => seed % 12 === 0;
+// The viewer's seed is 0 until the card is opened, so a closed card is never rare.
+export const rareFor = (seed: number, opened: boolean) =>
+  opened && isRare(seed);

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rng, pick, isRare } from "./rand.ts";
+import { rng, pick, isRare, rareFor } from "./rand.ts";
 
 test("같은 씨앗은 같은 수열", () => {
   const a = rng(42),
@@ -27,4 +27,9 @@ test("레어는 12번에 한 번", () => {
     Array.from({ length: 120 }, (_, i) => isRare(i)).filter(Boolean).length,
     10,
   );
+});
+test("열기 전에는 레어가 아니다", () => {
+  assert.equal(rareFor(0, false), false);
+  assert.equal(rareFor(0, true), true);
+  assert.equal(rareFor(5, true), false);
 });
