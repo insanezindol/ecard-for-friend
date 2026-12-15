@@ -101,11 +101,3 @@ export const cards = rows.flatMap((row, g) =>
 );
 
 export type Design = (typeof cards)[number];
-export const labels = [
-  "카드 펼치기",
-  "선물 열기",
-  "편지 열기",
-  "커튼 열기",
-  "작은 세상 열기",
-  "별빛 깨우기",
-];

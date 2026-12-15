@@ -8,3 +8,12 @@ node_modules/
 next-env.d.ts
 
 /public/art/
+.idea/
+*.pem
+*.p12
+*.pfx
+*.key
+*.log
+.npmrc
+supabase/.temp/
+supabase/.branches/

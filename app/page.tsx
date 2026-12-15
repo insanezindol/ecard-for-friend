@@ -34,11 +34,12 @@ export default function Home() {
     [notice, say] = useState(""),
     [url, link] = useState(""),
     [expires, date] = useState("");
+  const [visible, expand] = useState(12);
   const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     change(seasonal[new Date().getMonth()]);
   }, []);
-  const picks = Array.from(new Set([season * 5, 30, 25, 0, 10, 55])).slice(
+  const picks = Array.from(new Set([season * 5, 60, 34, 10, 30, 25])).slice(
     0,
     4,
   );
@@ -54,11 +55,16 @@ export default function Home() {
     choose(c);
     show(false);
     say("");
-    modal.current?.showModal();
+    if (modal.current) {
+      if (modal.current.showModal) modal.current.showModal();
+      else modal.current.setAttribute("open", "");
+      modal.current.scrollTop = 0;
+    }
   }
   function close() {
     if (busy) return;
-    modal.current?.close();
+    if (modal.current?.close) modal.current.close();
+    else modal.current?.removeAttribute("open");
     choose(undefined);
     if (url) {
       write("");
@@ -86,6 +92,7 @@ export default function Home() {
       );
       return;
     }
+    if (modal.current) modal.current.scrollTop = 0;
     link(location.origin + "/c/" + res.token);
     date(new Date(res.expires).toLocaleString("ko-KR"));
   }
@@ -111,12 +118,11 @@ export default function Home() {
         </button>
       </header>
       <main className="home">
-        <section className="hero">
+        <section className="hero" data-style={hero.style}>
           <div className="intro">
             <small>✦　DEARLY CARD STUDIO</small>
             <h1>
-              마음을 펼쳐
-              <br />
+              마음을 펼쳐 <br />
               보내세요.
             </h1>
             <p>친구가 열어보는 순간, 작은 세상이 펼쳐져요.</p>
@@ -147,18 +153,21 @@ export default function Home() {
             카드 둘러보기 <sup>{list.length}</sup>
           </h2>
           <nav>
-            {["전체", ...groups].map((x) => (
+            {["전체", groups[12], ...groups.slice(0, 12)].map((x) => (
               <button
                 key={x}
                 aria-pressed={group === x}
-                onClick={() => filter(x)}
+                onClick={() => {
+                  filter(x);
+                  expand(12);
+                }}
               >
                 {x}
               </button>
             ))}
           </nav>
           <div className="grid">
-            {list.map((c) => (
+            {list.slice(0, visible).map((c) => (
               <button key={c.id} onClick={() => edit(c)}>
                 <div className="thumb">
                   <Art card={c} />
@@ -171,6 +180,11 @@ export default function Home() {
               </button>
             ))}
           </div>
+          {visible < list.length && (
+            <button className="more" onClick={() => expand((n) => n + 12)}>
+              카드 더 보기 · {visible} / {list.length}
+            </button>
+          )}
         </section>
       </main>
       <dialog
@@ -185,7 +199,12 @@ export default function Home() {
           className="exit"
           aria-label="닫기"
           disabled={busy}
-          onClick={() => (preview ? show(false) : close())}
+          onClick={() => {
+            if (preview) {
+              show(false);
+              if (modal.current) modal.current.scrollTop = 0;
+            } else close();
+          }}
         >
           <X />
         </button>
@@ -216,7 +235,13 @@ export default function Home() {
                       title: "당신에게 도착한 카드",
                       url,
                     });
-                  } catch {}
+                  } catch (error) {
+                    if (!(
+                      error instanceof DOMException &&
+                      error.name === "AbortError"
+                    ))
+                      await copy();
+                  }
                 }}
               >
                 <Share2 /> 앱으로 공유
@@ -235,10 +260,15 @@ export default function Home() {
             />
           ) : (
             <div className="editor">
-              <aside>
+              <aside data-style={card.style}>
                 <Art card={card} active />
                 <h2>{card.name}</h2>
-                <button onClick={() => show(true)}>
+                <button
+                  onClick={() => {
+                    show(true);
+                    if (modal.current) modal.current.scrollTop = 0;
+                  }}
+                >
                   <Play size={16} /> 개봉 미리보기
                 </button>
               </aside>
