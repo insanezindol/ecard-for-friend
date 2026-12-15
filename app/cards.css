@@ -1,0 +1,61 @@
+/* Sizing for new-style cards (anything rendered through app/cards). */
+[data-card] {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.47;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.thumb:has([data-card]) {
+  grid-template-columns: 100%;
+  justify-items: center;
+}
+.thumb [data-card] {
+  width: 94%;
+}
+/* Opened in the viewer, the card takes most of the screen so the letter fits inside. */
+.viewer.opened .show:has([data-card]) {
+  width: min(530px, 96%, 77dvh);
+  aspect-ratio: 1.1;
+  margin: 0;
+}
+.viewer.opened .show [data-card] {
+  aspect-ratio: auto;
+  height: 100%;
+  /* a long letter must scroll inside the card, not stretch it */
+  min-height: 0;
+}
+.viewer.opened .show:has([data-card]) {
+  min-height: 0;
+  overflow: hidden;
+}
+.viewer article.actions {
+  background: none;
+  padding: 0;
+  animation-delay: 0.6s;
+}
+.viewer .actions footer {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 640px) {
+  .viewer.opened .show:has([data-card]) {
+    width: min(96%, 52dvh);
+    aspect-ratio: 3 / 4;
+  }
+  .editor aside [data-card] {
+    width: min(60%, 28vh);
+    min-width: 140px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .viewer.opened .show:has([data-card]) {
+    width: min(96%, 120dvh);
+    aspect-ratio: 1.47;
+  }
+}
+/* The actions sit straight on the card's own page backdrop, which is dark. */
+.viewer .actions :is(button, a) {
+  color: #fff7e0;
+}

@@ -15,7 +15,7 @@ const rows = [
   "감사의 꽃다발💐|마음을 담은 봉투💌|사랑이 자라는 나무🌳|우리 집🏠|영원한 꽃🌹",
   "한가위 보름달🌕|달나라 토끼🐰|풍성한 한상🍱|고향 가는 길🚂|한가위 등불🏮",
   "유령의 저택🏚|호박 파티🎃|마법사의 주문🧙|꼬마 유령👻|한밤의 박쥐🦇",
-  "별빛 트리🎄|산타의 선물🎅|눈 내리는 마을🏘|크리스마스 극장🎭|빨간 리본🎁",
+  "눈 내리는 마을🏘|산타의 선물🎅|별빛 트리🎄|크리스마스 극장🎭|빨간 리본🎁",
 ];
 rows.push(
   "도망가는 버튼🎈|우정 이용료💌|무한 로딩🕰|인생 역전 복권🎁|반박 불가 상장⭐",
@@ -47,11 +47,12 @@ const styles = [
   "garden mail ink paper globe",
   "ink globe photo paper sky",
   "paper pop disc game sky",
-  "globe sky ink paper mail",
+  "globe sky popup paper mail",
   "chase bill buffer lotto award",
 ].map((row) => row.split(" "));
 export const actions = {
   paper: "입체 카드 펼치기",
+  popup: "입체 카드 펼치기",
   sky: "밤하늘 밝히기",
   disc: "음반 재생하기",
   ink: "병풍 펼치기",

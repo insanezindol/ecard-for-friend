@@ -1,0 +1,44 @@
+.sky {
+  position: absolute;
+  inset: 0;
+}
+.moon {
+  position: absolute;
+  top: 9%;
+  width: 11cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff6cf;
+  box-shadow: 0 0 6cqw #fff6cf99;
+}
+.village {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
+.window {
+  fill: #ffd766;
+  filter: drop-shadow(0 0 2px #ffd766);
+  animation: lamp 0.5s var(--d) backwards;
+}
+.flake {
+  position: absolute;
+  top: -4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.9;
+  animation: fall linear infinite;
+}
+@keyframes lamp {
+  from {
+    fill: #2b3550;
+    filter: none;
+  }
+}
+@keyframes fall {
+  to {
+    transform: translate(6cqw, 150cqw);
+  }
+}

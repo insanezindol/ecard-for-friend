@@ -5,6 +5,7 @@ import "./forms.css";
 import "./worlds.css";
 import "./pranks.css";
 import "./mobile.css";
+import "./cards.css";
 export const viewport = {
   width: "device-width",
   initialScale: 1,

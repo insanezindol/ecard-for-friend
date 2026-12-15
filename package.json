@@ -5,7 +5,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "postinstall": "node prepare-art.mjs"
+    "postinstall": "node prepare-art.mjs",
+    "test": "node --test \"app/**/*.test.ts\""
   },
   "dependencies": {
     "@fontsource/noto-sans-kr": "^5.2.0",

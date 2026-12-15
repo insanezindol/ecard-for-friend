@@ -1,0 +1,39 @@
+.letter {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  text-align: left;
+  color: #2c2a26;
+  font: 700 4.6cqw/1.8 "Noto Serif KR", serif;
+  scrollbar-width: thin;
+}
+.letter[data-size="mid"] {
+  font-size: 3.9cqw;
+}
+.letter[data-size="long"] {
+  font-size: 3.4cqw;
+}
+/* Only the real viewer letter is focusable; small previews scale freely. */
+.letter[tabindex] {
+  font-size: clamp(15px, 4.6cqw, 22px);
+}
+.letter[tabindex][data-size="mid"] {
+  font-size: clamp(14px, 3.9cqw, 18px);
+}
+.letter[tabindex][data-size="long"] {
+  font-size: clamp(14px, 3.4cqw, 16px);
+}
+.letter:focus-visible {
+  outline: 2px solid #c9973a;
+  outline-offset: 4px;
+}
+.letter p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.letter strong {
+  display: block;
+  margin-top: 0.9em;
+  text-align: right;
+}

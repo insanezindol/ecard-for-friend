@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { Volume2, VolumeX, RotateCcw, MailOpen } from "lucide-react";
 import { cards, actions } from "./catalog";
 import { Art, Effects } from "./art";
+import { scenes } from "./cards";
 const openLabel: Record<number, string> = {
   12: "나비 날리기",
   28: "오로라 깨우기",
@@ -11,7 +12,6 @@ const openLabel: Record<number, string> = {
   54: "박쥐 깨우기",
   56: "첫눈 내리기",
   30: "무대 열기",
-  55: "트리에 불 켜기",
 };
 export type Letter = {
   design: number;
@@ -90,6 +90,7 @@ export function Viewer({
     [busy, wait] = useState(false),
     [count, run] = useState(0),
     [tries, dodge] = useState(0),
+    [seed, roll] = useState(0),
     [sound, mute] = useState(preview?.music ?? initial?.music ?? false);
   const audio = useRef<AudioContext | null>(null);
   function stop() {
@@ -98,6 +99,7 @@ export function Viewer({
   }
   useEffect(() => stop, []);
   const c = data && cards[data.design];
+  const entry = c && scenes[c.id];
   async function open() {
     if (!c || !data || busy) return;
     if (
@@ -128,6 +130,7 @@ export function Viewer({
     }
     set(result);
     fail("");
+    roll(Math.floor(Math.random() * 2 ** 32));
     run((v) => v + 1);
     if (audio.current) {
       try {
@@ -164,8 +167,9 @@ export function Viewer({
     <section
       className={count ? "viewer opened" : "viewer"}
       data-style={c.style}
+      style={entry && ({ "--stage": entry.stage } as React.CSSProperties)}
     >
-      {count > 0 && <Effects key={"fx" + count} card={c} />}
+      {count > 0 && !entry && <Effects key={"fx" + count} card={c} />}
       <button
         className="audio"
         aria-label="음악"
@@ -189,12 +193,22 @@ export function Viewer({
         {data.recipient ? data.recipient + "님에게" : "당신에게"} 도착한 카드
       </h2>
       <div className="show" key={count}>
-        <Art card={c} active={!!count} />
+        <Art
+          card={c}
+          active={!!count}
+          letter={
+            count
+              ? { message: data.message, sender: data.sender }
+              : undefined
+          }
+          seed={seed}
+          interactive
+        />
       </div>
       {count ? (
-        <article key={"letter" + count}>
-          <p>{data.message}</p>
-          {data.sender && <strong>From. {data.sender}</strong>}
+        <article key={"letter" + count} className={entry ? "actions" : ""}>
+          {!entry && <p>{data.message}</p>}
+          {!entry && data.sender && <strong>From. {data.sender}</strong>}
           <footer>
             <button onClick={open}>
               <RotateCcw size={16} /> 다시 보기
@@ -227,7 +241,7 @@ export function Viewer({
                   ? "여기지롱!"
                   : tries === 2
                     ? "진짜 열기"
-                    : (openLabel[c.id] ?? actions[c.style])}
+                    : (entry?.label ?? openLabel[c.id] ?? actions[c.style])}
             </button>
           </form>
           {data.remaining != null && (

@@ -1,0 +1,77 @@
+/* Resting styles are the final state; animations only describe how we got
+   there, so reduced-motion (which disables animation) shows the open card. */
+.popup {
+  perspective: 1200px;
+  filter: drop-shadow(0 14px 14px #0006);
+}
+.cover,
+.inside {
+  position: absolute;
+  inset: 0;
+  border-radius: 2.6cqw;
+  overflow: hidden;
+}
+.cover {
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+  z-index: 2;
+}
+.open .cover {
+  transform: rotateX(-178deg);
+  opacity: 0;
+  pointer-events: none;
+  animation: lift 1s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+.inside {
+  display: grid;
+  grid-template-rows: 45% 55%;
+  background: #fbf5e6;
+}
+.scene {
+  position: relative;
+  overflow: hidden;
+}
+.page {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.5cqw 6cqw;
+  background:
+    linear-gradient(#0000001f, transparent 5%),
+    repeating-linear-gradient(transparent 0 1.75em, #b9a78333 1.75em calc(1.75em + 1px)),
+    #fbf5e6;
+  animation: write 0.9s 1.1s backwards;
+}
+.rare .cover,
+.rare .inside {
+  box-shadow: inset 0 0 0 1.2cqw #e9bd55, inset 0 0 0 1.6cqw #fff3c4;
+}
+.badge {
+  position: absolute;
+  z-index: 3;
+  top: 2.4cqw;
+  right: 3cqw;
+  padding: 0.4cqw 1.8cqw;
+  border-radius: 9cqw;
+  font: 700 max(10px, 2.6cqw) "Noto Sans KR", sans-serif;
+  color: #5b3d00;
+  background: linear-gradient(120deg, #ffe9a6, #e9b53f);
+  animation: write 0.6s 1.6s backwards;
+}
+@keyframes lift {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+}
+@keyframes write {
+  from {
+    opacity: 0;
+    transform: translateY(2cqw);
+  }
+}
