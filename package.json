@@ -6,7 +6,9 @@
     "build": "next build",
     "start": "next start",
     "postinstall": "node prepare-art.mjs",
-    "test": "node --test \"app/**/*.test.ts\""
+    "test": "node --test \"app/**/*.test.ts\"",
+    "build:cf": "opennextjs-cloudflare build",
+    "deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@fontsource/noto-sans-kr": "^5.2.0",
@@ -18,10 +20,12 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "prettier": "^3",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "wrangler": "^4.177.0"
   }
 }

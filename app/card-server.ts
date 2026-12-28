@@ -39,8 +39,7 @@ export async function readCard(
   return card;
 }
 
-// Editable texts and order for the catalog. A GET so Next can cache it for five
-// minutes; any failure (table missing, network) falls back to the code defaults.
+// Read at request time so the build does not need Supabase credentials.
 export async function listDesigns(): Promise<unknown> {
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!key) return [];
@@ -53,7 +52,7 @@ export async function listDesigns(): Promise<unknown> {
           apikey: key,
           ...(key.startsWith("eyJ") ? { Authorization: "Bearer " + key } : {}),
         },
-        next: { revalidate: 300 },
+        cache: "no-store",
         signal: AbortSignal.timeout(8000),
       },
     );

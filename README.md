@@ -27,11 +27,16 @@ Node.js 22 이상과 npm, Supabase 프로젝트가 필요합니다.
 
 ## 배포
 
-Vercel에서 Next.js 기본 설정을 선택하고 운영 환경에 두 변수를 등록합니다. 미리보기 배포에는 별도 개발용 프로젝트를 사용하세요. 로컬 프로덕션 빌드 명령은 `npm run build`입니다.
+Cloudflare Workers에서 GitHub 저장소를 연결하고 다음과 같이 설정합니다.
+
+- Worker 이름은 `ecard-for-friend`, 운영 브랜치는 `master`, 루트는 저장소 최상위입니다.
+- 빌드 명령은 `npm run build:cf`, 배포 명령은 `npm run deploy`입니다. OpenNext가 내부에서 Next.js 빌드를 실행합니다.
+- Worker의 Settings → Variables and Secrets에서 `SUPABASE_URL`은 Text, `SUPABASE_SECRET_KEY`는 Secret으로 등록하고 배포합니다. 빌드에는 두 값이 필요하지 않습니다.
+- 미리보기 배포에는 별도 개발용 Supabase 프로젝트를 사용하세요. 운영 주소에서 카드 생성과 열람을 모두 확인하세요.
 
 ## 카드 이름·순서·문구 관리
 
-`public.designs` 테이블(카드 번호당 한 줄)을 Supabase 대시보드의 표 편집기에서 고치면 배포 없이 반영됩니다. 반영까지 최대 5분이 걸립니다.
+`public.designs` 테이블(카드 번호당 한 줄)을 Supabase 대시보드의 표 편집기에서 고치면 배포 없이 반영됩니다. 홈페이지를 새로 열 때 최신 목록을 조회합니다.
 
 | 칸 | 뜻 |
 | --- | --- |

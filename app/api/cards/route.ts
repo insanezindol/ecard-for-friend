@@ -51,10 +51,7 @@ export async function POST(req: Request) {
     )
       return reply({ error: "invalid" }, 400);
     const id = randomBytes(24).toString("base64url");
-    const ip =
-      req.headers.get("x-vercel-forwarded-for") ||
-      req.headers.get("x-forwarded-for") ||
-      "local";
+    const ip = req.headers.get("cf-connecting-ip") || "local";
     const expires = await rpc("issue_card", {
       t: hash(id),
       d: design,
