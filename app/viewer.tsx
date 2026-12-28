@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { Volume2, VolumeX, RotateCcw, MailOpen } from "lucide-react";
-import { cards, actions } from "./catalog";
+import { cards, actions, type Design } from "./catalog";
 import { Art, Effects } from "./art";
 import { scenes } from "./cards";
 const openLabel: Record<number, string> = {
@@ -79,7 +79,9 @@ export function Viewer({
   initial,
   receipt,
   preview,
+  designs = cards,
 }: {
+  designs?: Design[];
   token?: string;
   initial?: Letter;
   receipt?: string;
@@ -98,7 +100,7 @@ export function Viewer({
     audio.current = null;
   }
   useEffect(() => stop, []);
-  const c = data && cards[data.design];
+  const c = data && designs[data.design];
   const entry = c && scenes[c.id];
   async function open() {
     if (!c || !data || busy) return;
@@ -197,9 +199,7 @@ export function Viewer({
           card={c}
           active={!!count}
           letter={
-            count
-              ? { message: data.message, sender: data.sender }
-              : undefined
+            count ? { message: data.message, sender: data.sender } : undefined
           }
           seed={seed}
           interactive
@@ -241,7 +241,10 @@ export function Viewer({
                   ? "여기지롱!"
                   : tries === 2
                     ? "진짜 열기"
-                    : (entry?.label ?? openLabel[c.id] ?? actions[c.style])}
+                    : (c.label ??
+                      entry?.label ??
+                      openLabel[c.id] ??
+                      actions[c.style])}
             </button>
           </form>
           {data.remaining != null && (

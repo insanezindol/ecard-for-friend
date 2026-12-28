@@ -101,4 +101,8 @@ export const cards = rows.flatMap((row, g) =>
   }),
 );
 
-export type Design = (typeof cards)[number];
+// label and phrases are only ever set from the database (see designs.ts).
+export type Design = (typeof cards)[number] & {
+  label?: string;
+  phrases?: string[];
+};
