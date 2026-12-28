@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { readCard } from "../../card-server";
+import { readCard, listDesigns } from "../../card-server";
 import { cards } from "../../catalog";
+import { apply } from "../../designs";
 import { Viewer } from "../../viewer";
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -44,6 +45,7 @@ export default async function Page({
   const { design, recipient, music, remaining } = info;
   return (
     <Viewer
+      designs={apply(cards, await listDesigns()).all}
       key={receipt}
       token={token}
       receipt={receipt}

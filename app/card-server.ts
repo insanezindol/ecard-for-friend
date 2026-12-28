@@ -38,3 +38,27 @@ export async function readCard(
     throw Error("Invalid card response");
   return card;
 }
+
+// Editable texts and order for the catalog. A GET so Next can cache it for five
+// minutes; any failure (table missing, network) falls back to the code defaults.
+export async function listDesigns(): Promise<unknown> {
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!key) return [];
+  try {
+    const res = await fetch(
+      process.env.SUPABASE_URL +
+        "/rest/v1/designs?select=id,name,sort,hidden,featured,label,phrases",
+      {
+        headers: {
+          apikey: key,
+          ...(key.startsWith("eyJ") ? { Authorization: "Bearer " + key } : {}),
+        },
+        next: { revalidate: 300 },
+        signal: AbortSignal.timeout(8000),
+      },
+    );
+    return res.ok ? await res.json() : [];
+  } catch {
+    return [];
+  }
+}

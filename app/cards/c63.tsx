@@ -26,7 +26,7 @@ function Scene({ card, active, letter, seed, rare, interactive }: SceneProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const last = useRef<[number, number] | null>(null);
   const r = rng(seed);
-  const result = rare ? "진짜 당첨! 1등: 평생 우정 이용권" : pick(r, results);
+  const result = rare ? "진짜 당첨! 1등: 평생 우정 이용권" : pick(r, card.phrases ?? results);
   const serial = String(Math.floor(r() * 1e6)).padStart(6, "0");
   const foil = rare ? ["#ffe9a6", "#d9a531"] : pick(r, foils);
   const covered = open && interactive && !scratched;
